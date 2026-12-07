@@ -46,8 +46,8 @@ export async function startDemo(formData: FormData) {
     redirect("/demo?error=failed");
   }
 
+  // verifyOtp overwrites the previous person's session cookies, so no separate signOut round trip.
   const supabase = await createClient();
-  await supabase.auth.signOut();
   const { error: verifyError } = await supabase.auth.verifyOtp({
     token_hash: link.properties.hashed_token,
     type: "magiclink",
