@@ -7,7 +7,7 @@ import { demoModeEnabled } from "@/lib/env";
 import { formatGhanaPhone } from "@/lib/phone";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { cn } from "@/lib/utils";
-import type { Role, UserRow } from "@/types/database";
+import type { UserRow } from "@/types/database";
 
 const ROLE_ORDER = { SYSADMIN: 0, ADMIN: 1, MANAGER: 2, STAFF: 3 } as const;
 
