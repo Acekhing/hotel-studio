@@ -63,10 +63,10 @@ function UserMenu({ name, role }: { name: string; role: Role }) {
       </span>
       <button
         type="submit"
-        aria-label="Sign out"
-        className="flex size-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+        className="flex h-11 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
       >
-        <LogOut className="size-5" aria-hidden />
+        <LogOut className="size-4 shrink-0" aria-hidden />
+        Sign out
       </button>
     </form>
   );
