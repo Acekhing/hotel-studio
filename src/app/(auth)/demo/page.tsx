@@ -77,31 +77,31 @@ export default async function DemoPage({ searchParams }: PageProps<"/demo">) {
                 <input type="hidden" name="id" value={p.id} />
                 <button
                   type="submit"
-                  className="group flex w-full items-start gap-4 rounded-2xl border border-border bg-card p-4 text-left shadow-sm transition-colors hover:border-foreground/30 hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-ring"
+                  className="group flex w-full items-center gap-3 rounded-xl border border-border bg-card p-3 text-left shadow-sm transition-colors hover:border-foreground/30 hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   <span
                     className={cn(
-                      "flex size-12 shrink-0 items-center justify-center rounded-full text-base font-bold",
+                      "flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-bold",
                       avatarTone[p.role],
                     )}
                     aria-hidden
                   >
                     {initials(p.name)}
                   </span>
-                  <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+                  <span className="flex min-w-0 flex-1 flex-col gap-1">
                     <span className="flex items-center justify-between gap-2">
-                      <span className="truncate font-semibold">{p.name}</span>
+                      <span className="truncate text-base font-semibold">{p.name}</span>
                       <ChevronRight
                         className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5"
                         aria-hidden
                       />
                     </span>
-                    <span className="text-sm tabular-nums text-muted-foreground">{formatGhanaPhone(p.phone)}</span>
-                    <span className="flex flex-wrap items-center gap-2">
+                    <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs tabular-nums text-muted-foreground">
+                      {formatGhanaPhone(p.phone)}
                       <RoleBadge role={p.role} />
                     </span>
                     {p.role !== "SYSADMIN" && (
-                      <span className="text-sm leading-relaxed text-muted-foreground">{SEES[p.role]}</span>
+                      <span className="text-xs leading-relaxed text-muted-foreground">{SEES[p.role]}</span>
                     )}
                   </span>
                 </button>
