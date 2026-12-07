@@ -16,20 +16,19 @@ export const HOME_BY_ROLE: Record<Role, string> = {
 export const homeFor = (role: Role) => HOME_BY_ROLE[role];
 
 /**
- * The signed-in user's active profile, or null. getUser() re-validates the token with
- * Supabase Auth; the profile read goes through RLS, so a deactivated user gets null at once.
+ * The signed-in user's active profile, or null. getClaims() verifies the JWT signature locally
+ * (no Auth server round trip); the profile read goes through RLS, so a deactivated user gets null at once.
  */
 export const getProfile = cache(async (): Promise<Profile | null> => {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return null;
+  const { data: claimsData } = await supabase.auth.getClaims();
+  const authUserId = claimsData?.claims?.sub;
+  if (!authUserId) return null;
 
   const { data } = await supabase
     .from("users")
     .select("id, name, phone, role")
-    .eq("auth_user_id", user.id)
+    .eq("auth_user_id", authUserId)
     .maybeSingle();
   return data as Profile | null;
 });
