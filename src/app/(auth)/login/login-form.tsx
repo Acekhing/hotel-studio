@@ -101,6 +101,29 @@ export function LoginForm({ emailLoginEnabled, demoEnabled }: { emailLoginEnable
     if (e.key === "ArrowRight" && i < 5) boxes.current[i + 1]?.focus();
   }
 
+  // Demo mode: the demo button is the only way in, so the phone form is hidden.
+  if (demoEnabled) {
+    return (
+      <div className="rounded-2xl border border-border bg-card p-5 shadow-xl shadow-primary/5">
+        <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-1">
+            <h1 className="text-lg font-semibold">Start demo</h1>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Testing mode. Pick a profile to see what that person sees. No code is needed.
+            </p>
+          </div>
+          <Link
+            href="/demo"
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            <FlaskConical className="size-5" aria-hidden />
+            Start demo
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-4">
       <div className="rounded-2xl border border-border bg-card p-5 shadow-xl shadow-primary/5">
