@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
+// Every screen in this app is per-user and request-time (auth + live stock),
+// so Cache Components / partial prefetching are intentionally left off.
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
