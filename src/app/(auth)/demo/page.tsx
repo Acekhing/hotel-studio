@@ -11,13 +11,6 @@ import type { Role, UserRow } from "@/types/database";
 
 const ROLE_ORDER = { SYSADMIN: 0, ADMIN: 1, MANAGER: 2, STAFF: 3 } as const;
 
-// What each profile can do, so the tester knows which one to pick.
-const SEES: Record<Exclude<Role, "SYSADMIN">, string> = {
-  ADMIN: "Dashboard, stock, shifts and team. Views sign-offs but cannot sign off.",
-  MANAGER: "Stock, shifts and team (staff only). Signs off closed shifts.",
-  STAFF: "Shifts only. Counts blind, with no cost prices.",
-};
-
 const ERRORS: Record<string, string> = {
   unavailable: "That person is not active or has no sign-in account yet.",
   failed: "Could not start the demo for that person. Check the server log.",
@@ -100,9 +93,6 @@ export default async function DemoPage({ searchParams }: PageProps<"/demo">) {
                       {formatGhanaPhone(p.phone)}
                       <RoleBadge role={p.role} />
                     </span>
-                    {p.role !== "SYSADMIN" && (
-                      <span className="text-xs leading-relaxed text-muted-foreground">{SEES[p.role]}</span>
-                    )}
                   </span>
                 </button>
               </form>
